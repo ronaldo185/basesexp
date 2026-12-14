@@ -2,35 +2,48 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestión de expedientes</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#14213d;--mut:#5d6b82;--line:#dde3ea;--acc:#0f766e;--acc2:#e9f5f3;--bad:#b42318;--side:#14213d;--sideink:#c9d3e3}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1420;--card:#172033;--ink:#e6ecf5;--mut:#93a1b8;--line:#27334a;--acc:#2dd4bf;--acc2:#12312f;--bad:#f87171;--side:#0a0f19;--sideink:#9fb0c9}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
-aside{width:220px;background:var(--side);padding:20px 12px;position:sticky;top:0;height:100vh;flex:none}
-aside h1{font:700 17px/1.2 Georgia,serif;color:#fff;margin:0 8px 22px}
-aside button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--sideink);padding:10px 12px;border-radius:6px;font:inherit;cursor:pointer}
-aside button:hover{background:rgba(255,255,255,.07)}aside button.on{background:var(--acc);color:#fff;font-weight:600}
-main{flex:1;padding:26px 30px;min-width:0}h2{font:700 24px Georgia,serif;margin:0 0 18px}h3{margin:0 0 10px;font-size:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:12px 14px}.kpi.warn{border-left-color:#d97706}.kpi b{display:block;font-size:28px}.kpi span{color:var(--mut);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.bar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:13px}.bar i{display:block;height:14px;background:var(--acc);border-radius:3px;min-width:2px}.bar em{font-style:normal;text-align:right}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:20px;cursor:pointer;font:inherit;font-size:13px}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+:root{--bg:#fafaf9;--card:#fff;--ink:#1c1917;--mut:#78716c;--line:#e7e5e4;--acc:#0d9488;--acc2:#f5f5f4;--bad:#b91c1c;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a09;--card:#161312;--ink:#f5f5f4;--mut:#a8a29e;--line:#292524;--acc:#2dd4bf;--acc2:#1c1917;--bad:#f87171;--warn:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1120px;margin:auto;padding:0 28px;display:flex;align-items:center;gap:32px;height:60px}
+.brand{font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;white-space:nowrap}.brand i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+#nav{display:flex;gap:4px;overflow-x:auto;height:100%}
+#nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:0 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+#nav button:hover{color:var(--ink)}#nav button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
+main{max-width:1120px;margin:auto;padding:44px 28px 80px;min-width:0}
+h2{font-size:30px;font-weight:600;letter-spacing:-.025em;margin:0 0 6px}h3{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:-.005em}
+.mut{color:var(--mut)}code{background:var(--acc2);padding:1px 6px;border-radius:5px;font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.kpi b{display:block;font-size:34px;font-weight:300;letter-spacing:-.03em;line-height:1.1}.kpi span{color:var(--mut);font-size:12.5px}.kpi.warn b{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.grid .card{margin:0}.grid{margin-bottom:18px}
+.bar{display:grid;grid-template-columns:120px 1fr 30px;gap:12px;align-items:center;margin:9px 0;font-size:13px}.bar i{display:block;height:6px;background:var(--acc);border-radius:99px;min-width:3px}.bar em{font-style:normal;text-align:right;color:var(--mut)}
+.tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);margin:24px 0 24px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut);padding:8px 0;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+input,select,textarea{font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
 .bar2 input,.bar2 select{width:auto}
-.btn{background:var(--acc);color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600}.btn.g{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400}.btn.d{background:none;color:var(--bad);border:1px solid var(--bad);font-weight:400}.btn.s{padding:3px 9px;font-size:13px}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--acc2);white-space:nowrap}td.a{white-space:nowrap}
-dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(560px,94vw);padding:20px}dialog::backdrop{background:rgba(0,0,0,.5)}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}.err{color:var(--bad);margin-top:10px;min-height:18px}
-.mut{color:var(--mut)}code{background:var(--acc2);padding:1px 5px;border-radius:4px;font-size:12.5px}
-#er img{max-width:100%;border:1px solid var(--line);border-radius:6px}
-#toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;display:none}
-@media(max-width:760px){body{display:block}aside{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap;padding:10px}aside h1{width:100%;margin:0 0 6px}aside button{width:auto}main{padding:16px}}
-@media print{aside,.bar2,.tabs,.noprint{display:none!important}main{padding:0}body{display:block}}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:8px 16px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px;font-weight:500}.btn:hover{opacity:.85}
+.btn.g{background:none;color:var(--ink);border-color:var(--line)}.btn.d{background:none;color:var(--bad);border-color:var(--line)}.btn.s{padding:3px 10px;font-size:12.5px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover td,table tr:hover td{background:var(--acc2)}td.a{white-space:nowrap;text-align:right}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(540px,94vw);padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.18)}dialog::backdrop{background:rgba(12,10,9,.45);backdrop-filter:blur(2px)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:14px 0 5px}.err{color:var(--bad);margin-top:10px;min-height:18px;font-size:13px}
+#er img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:13.5px;display:none}
+pre.code{background:var(--acc2);color:var(--ink);border:1px solid var(--line);padding:16px 18px;border-radius:10px;overflow-x:auto;font:12.5px/1.65 "Cascadia Code",Consolas,monospace;margin:4px 0 12px}
+.cn{border-left:2px solid var(--acc);padding:2px 0 2px 16px;margin:0 0 20px;color:var(--mut)}.cn b{color:var(--ink);font-weight:600}.ex{margin:0;color:var(--mut)}.ex b{color:var(--ink)}
+.gd{background:var(--acc2);border-radius:14px;padding:18px 22px;margin-bottom:18px}.gd h3{color:var(--acc);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}.gd ol{margin:0;padding-left:20px}.gd li{margin:5px 0}
+@media(max-width:760px){.top{gap:14px;padding:0 16px}main{padding:28px 16px 60px}h2{font-size:25px}}
+@media print{header,.bar2,.tabs,.noprint{display:none!important}main{padding:0}body{background:#fff}}
+.lead{color:var(--mut);max-width:700px;margin:0 0 4px}.note{color:var(--mut);font-size:12.5px;margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}.rel{font:13px/1.9 "Cascadia Code",Consolas,monospace}.rel u{text-decoration-thickness:2px;text-underline-offset:3px}.rel i{color:var(--acc);font-style:normal}pre.sql{max-height:520px;overflow:auto}
+#yo{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}#yo a{color:var(--acc);margin-left:10px;text-decoration:none}.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px;font-size:13.5px}.gl b{display:block}.gl span{color:var(--mut)}.dg rect{fill:var(--card);stroke:var(--line)}.dg text{fill:var(--ink);font:11.5px Consolas,monospace}.dg .t{font-weight:700;font-family:inherit;font-size:12.5px}.dg .pk{font-weight:700;text-decoration:underline}.dg .fk{fill:var(--acc)}.dg line{stroke:var(--acc);stroke-width:1.3}.dg .sp{stroke:var(--line)}label.ck{display:flex;gap:8px;align-items:center}
 </style></head><body>
-<aside><h1>Gestión de<br>expedientes</h1>
-<button data-v="dash">Panel</button><button data-v="gest">Gestión de datos</button><button data-v="rep">Reportes</button><button data-v="dic">Diccionario de datos</button><button data-v="er">Modelo ER</button></aside>
+<header><div class="top"><div class="brand"><i></i>Gestión de expedientes</div><nav id="nav"><button data-v="dash">Panel</button><button data-v="gest">Gestión de datos</button><button data-v="rep">Reportes</button><button data-v="dic">Diccionario</button><button data-v="er">Modelos</button><button data-v="adm">Administración BD</button></nav><div id="yo"></div></div></header>
 <main id="main"></main><div id="toast"></div>
 <dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
 <script>
@@ -43,31 +56,31 @@ let META,LK={},cur='expediente',rows=[],V;
 const tabla=(cols,data,act)=>`<div class="wrap"><table><tr>${cols.map(c=>`<th>${esc(c.l??c)}</th>`).join('')}${act?'<th></th>':''}</tr>${data.length?data.map((r,i)=>`<tr>${cols.map(c=>`<td>${c.f?c.f(r[c.k]):esc(r[c.k??c])}</td>`).join('')}${act?`<td class="a"><button class="btn g s" data-e="${i}">Editar</button> <button class="btn d s" data-x="${i}">Eliminar</button></td>`:''}</tr>`).join(''):`<tr><td colspan="${cols.length+1}" class="mut">Sin registros.</td></tr>`}</table></div>`;
 const csv=(cols,rows,name)=>{const t=[cols,...rows.map(r=>cols.map(c=>r[c]))].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=name+'.csv';a.click()};
 
-async function go(v){V=v;document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));META||=await api('/api/meta');await ({dash,gest,rep,dic,er})[v]()}
-document.querySelector('aside').onclick=e=>e.target.dataset.v&&go(e.target.dataset.v);
+async function go(v){V=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));META||=await api('/api/meta');await ({dash,gest,rep,dic,er,adm})[v]()}
+$('#nav').onclick=e=>e.target.dataset.v&&go(e.target.dataset.v);
 
 // ---------- PANEL
 async function dash(){const d=await api('/api/stats'),k=d.k;
  const K=[['expedientes','Expedientes'],['abiertos','En trámite'],['sin_responsable','Sin responsable',1],['antiguos','Abiertos hace más de 30 días',1],['prom_cierre','Días promedio de cierre'],['documentos','Documentos']];
- const PAL=['#0f766e','#2563eb','#d97706','#b42318','#7c3aed','#64748b'];
+ const PAL=['#0d9488','#44403c','#a8a29e','#d6a24b','#b91c1c','#78716c'];
  const bars=a=>{const m=Math.max(1,...a.map(x=>x.n));return a.map(x=>`<div class="bar"><span>${esc(x.label)}</span><i style="width:${x.n/m*100}%"></i><em>${x.n}</em></div>`).join('')||'<p class="mut">Sin datos.</p>'};
  const donut=a=>{const t=a.reduce((s,x)=>s+x.n,0),r=40,C=2*Math.PI*r;let o=0;
-  const seg=a.map((x,i)=>{const l=x.n/(t||1)*C,e=`<circle r="${r}" cx="60" cy="60" fill="none" stroke="${PAL[i%6]}" stroke-width="18" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"/>`;o+=l;return e}).join('');
-  return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 120 120" width="150" role="img" aria-label="Expedientes por estado"><circle r="${r}" cx="60" cy="60" fill="none" stroke="var(--line)" stroke-width="18"/>${seg}<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${t}</text></svg>
+  const seg=a.map((x,i)=>{const l=x.n/(t||1)*C,e=`<circle r="${r}" cx="60" cy="60" fill="none" stroke="${PAL[i%6]}" stroke-width="12" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"/>`;o+=l;return e}).join('');
+  return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 120 120" width="150" role="img" aria-label="Expedientes por estado"><circle r="${r}" cx="60" cy="60" fill="none" stroke="var(--line)" stroke-width="12"/>${seg}<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${t}</text></svg>
   <div>${a.map((x,i)=>`<div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${PAL[i%6]}"></span> ${esc(x.label)}: <b>${x.n}</b></div>`).join('')}</div></div>`};
  const al=d.alertas.map(a=>({codigo:a.codigo,titulo:a.titulo,estado:a.estado,dias:a.dias,motivo:[a.sin_responsable&&'Sin responsable',a.dias>30&&'Más de 30 días'].filter(Boolean).join(', ')}));
  $('#main').innerHTML=`<div class="bar2" style="justify-content:space-between"><h2 style="margin:0">Panel general</h2><div class="bar2" style="margin:0"><button class="btn" id="nx">Nuevo expediente</button><button class="btn g" id="rf">Actualizar</button></div></div>
- <p class="mut">Actualizado a las ${new Date().toLocaleTimeString()}</p>
+ <p class="lead">Resumen del estado de los expedientes: cuántos hay, en qué etapa están y cuáles necesitan atención.</p><p class="mut" style="font-size:12.5px;margin:4px 0 0">Actualizado a las ${new Date().toLocaleTimeString()}</p>
  <div class="kpis">${K.map(([a,b,w])=>`<div class="kpi ${w&&k[a]>0?'warn':''}"><b>${k[a]??'—'}</b><span>${b}</span></div>`).join('')}</div>
- <div class="grid"><div class="card"><h3>Por estado</h3>${donut(d.estado)}</div><div class="card"><h3>Por tipo de caso</h3>${bars(d.tipo)}</div>
- <div class="card"><h3>Aperturas por mes</h3>${bars(d.mes)}</div><div class="card"><h3>Carga activa por funcionario</h3>${bars(d.carga)}</div></div>
+ <div class="grid"><div class="card"><h3>Por estado</h3>${donut(d.estado)}<p class="note">Gráfico de anillo: cada color es un estado y el número central es el total de expedientes. Un color dominante indica dónde se acumula el trabajo.</p></div><div class="card"><h3>Por tipo de caso</h3>${bars(d.tipo)}<p class="note">Compara cuántos expedientes hay por clase de caso. La barra más larga es el tipo más frecuente.</p></div>
+ <div class="card"><h3>Aperturas por mes</h3>${bars(d.mes)}<p class="note">Expedientes abiertos cada mes; sirve para ver cómo cambia la carga de trabajo en el tiempo.</p></div><div class="card"><h3>Carga activa por funcionario</h3>${bars(d.carga)}<p class="note">Expedientes activos asignados a cada funcionario. Ayuda a repartir el trabajo de forma pareja.</p></div></div>
  <div class="card"><h3>Expedientes que requieren atención</h3>${al.length?tabla([{l:'Código',k:'codigo'},{l:'Título',k:'titulo'},{l:'Estado',k:'estado'},{l:'Días abierto',k:'dias'},{l:'Motivo',k:'motivo'}],al)+`<p><button class="btn g s" id="ir">Ir a expedientes</button></p>`:'<p class="mut">Todo en orden: no hay expedientes sin responsable ni con demora.</p>'}</div>
  <div class="card"><h3>Últimas actuaciones</h3>${tabla([{l:'Expediente',k:'codigo'},{l:'Actuación',k:'titulo'},{l:'Fecha',k:'fecha'},{l:'Funcionario',k:'funcionario'}],d.act)}</div>`;
  $('#rf').onclick=dash;$('#nx').onclick=async()=>{cur='expediente';await go('gest');form()};if($('#ir'))$('#ir').onclick=()=>{cur='expediente';go('gest')}}
 
 // ---------- GESTIÓN (altas, bajas, modificaciones)
 async function gest(t){cur=typeof t==='string'?t:cur;
- $('#main').innerHTML=`<h2>Gestión de datos</h2><div class="tabs">${Object.keys(TN).map(k=>`<button data-t="${k}" class="${k===cur?'on':''}">${TN[k]}</button>`).join('')}</div>
+ $('#main').innerHTML=`<h2>Gestión de datos</h2><p class="lead">Aquí se agregan, editan y eliminan registros de las 12 tablas. Elija una tabla arriba, busque con el cuadro de texto y use los botones de cada fila.</p><div class="tabs">${Object.keys(TN).map(k=>`<button data-t="${k}" class="${k===cur?'on':''}">${TN[k]}</button>`).join('')}</div>
  <div class="bar2"><input id="q" placeholder="Buscar en ${TN[cur].toLowerCase()}…" style="min-width:240px"><button class="btn" id="nuevo">Agregar registro</button></div><div id="tb" class="card"></div>`;
  $('.tabs').onclick=e=>e.target.dataset.t&&gest(e.target.dataset.t);$('#nuevo').onclick=()=>form();
  let tm;$('#q').oninput=()=>{clearTimeout(tm);tm=setTimeout(load,250)};
@@ -98,7 +111,7 @@ function form(r){const m=META[cur],ed=!!r;
 
 // ---------- REPORTES
 async function rep(){const L=await api('/api/reports');
- $('#main').innerHTML=`<h2>Reportes</h2><div class="bar2"><select id="rk">${L.map(x=>`<option value="${x.key}" data-f="${x.f?1:0}">${x.t}</option>`).join('')}</select>
+ $('#main').innerHTML=`<h2>Reportes</h2><p class="lead">Consultas listas para usar. Elija un reporte, filtre por fechas si se muestran, genérelo y expórtelo a CSV o imprímalo.</p><div class="bar2"><select id="rk">${L.map(x=>`<option value="${x.key}" data-f="${x.f?1:0}">${x.t}</option>`).join('')}</select>
  <span id="fl">Apertura desde <input type="date" id="d1"> hasta <input type="date" id="d2"></span><button class="btn" id="gen">Generar</button>
  <button class="btn g" id="exp">Exportar CSV</button><button class="btn g" onclick="print()">Imprimir</button></div><div class="card" id="rs"><p class="mut">Elige un reporte y pulsa Generar.</p></div>`;
  let R;const sync=()=>$('#fl').style.display=$('#rk').selectedOptions[0].dataset.f==='1'?'':'none';$('#rk').onchange=sync;sync();
@@ -107,19 +120,217 @@ async function rep(){const L=await api('/api/reports');
  $('#exp').onclick=()=>R?csv(R.cols,R.rows,$('#rk').value):toast('Genera el reporte primero')}
 
 // ---------- DICCIONARIO
-function dic(){$('#main').innerHTML=`<h2>Diccionario de datos</h2><div class="bar2 noprint"><input id="ds" placeholder="Filtrar tabla o campo…"><button class="btn g" onclick="print()">Imprimir</button></div><div id="dl"></div>`;
+function dic(){$('#main').innerHTML=`<h2>Diccionario de datos</h2><p class="lead">Describe cada tabla: sus campos, tipo de dato, si admite vacíos y cómo se relaciona con otras tablas (PK = clave primaria, FK = clave foránea, UQ = único).</p><div class="card"><h3>Términos en palabras simples</h3><div class="gl"><div><b>Tabla</b><span>Lista de datos ordenada en filas y columnas.</span></div><div><b>Campo (columna)</b><span>Un dato de la tabla, como el nombre o la fecha.</span></div><div><b>Registro (fila)</b><span>Una entrada completa, por ejemplo un expediente.</span></div><div><b>PK · clave primaria</b><span>Campo que identifica cada fila y nunca se repite.</span></div><div><b>FK · clave foránea</b><span>Campo que apunta a la PK de otra tabla para relacionarlas.</span></div><div><b>UQ · único</b><span>Valor que no puede repetirse, como el correo.</span></div><div><b>Nulo</b><span>"Sí" = puede quedar vacío; "No" = es obligatorio.</span></div><div><b>integer / numeric</b><span>Número entero / número con decimales.</span></div><div><b>varchar(n) / text</b><span>Texto de hasta n letras / texto largo.</span></div><div><b>date / timestamp</b><span>Fecha / fecha con hora.</span></div><div><b>boolean</b><span>Verdadero o falso (sí o no).</span></div><div><b>Autonumérico</b><span>El sistema asigna el número solo, sin repetirlo.</span></div></div></div><div class="bar2 noprint"><input id="ds" placeholder="Filtrar tabla o campo…"><button class="btn g" onclick="print()">Imprimir</button></div><div id="dl"></div>`;
  const draw=()=>{const f=$('#ds').value.toLowerCase();$('#dl').innerHTML=Object.keys(TN).filter(t=>!f||t.includes(f)||META[t].some(c=>c.name.includes(f))).map(t=>`<div class="card"><h3><code>${t}</code> ${TN[t]}</h3><p class="mut">${TD[t]||''}</p>
   ${tabla(['Campo','Tipo','Nulo','Clave','Por defecto / Referencia'].map((l,i)=>({l,k:i})),META[t].map(c=>({0:c.name,1:c.type,2:c.nullable?'Sí':'No',3:[c.pk&&'PK',c.fk&&'FK',c.unique&&'UQ'].filter(Boolean).join(', '),4:c.fk?`→ ${c.fk.table}(${c.fk.col})`:c.identity?'autonumérico':(c.def||'')})))}</div>`).join('')};
  $('#ds').oninput=draw;draw()}
 
 // ---------- MODELO ER
-function er(){const K='er_img',img=localStorage.getItem(K);
- $('#main').innerHTML=`<h2>Modelo entidad-relación</h2><div class="card" id="er">
- ${img?`<div class="bar2 noprint"><a class="btn g" download="modelo-er.webp" href="${img}">Descargar imagen</a><button class="btn d" id="rm">Quitar imagen</button></div><img src="${img}" alt="Modelo ER">`
- :`<div class="bar2 noprint"><input type="file" id="fi" accept="image/*"></div><p class="mut">Aún no hay imagen. Sube un PNG, JPG o WebP de tu diagrama ER.</p>`}
+function erImg(K='er_img',L='ER'){const img=localStorage.getItem(K);
+ $('#mb').innerHTML=`<div class="card" id="er">
+ ${img?`<div class="bar2 noprint"><a class="btn g" download="modelo-${K}.webp" href="${img}">Descargar imagen</a><button class="btn d" id="rm">Quitar imagen</button></div><img src="${img}" alt="Diagrama ${L}">`
+ :`<div class="bar2 noprint"><input type="file" id="fi" accept="image/*"></div><p class="mut">Aún no hay imagen. Sube un PNG, JPG o WebP de tu diagrama ${L}.</p>`}
  <p class="mut noprint">La imagen se guarda en este navegador.</p></div>`;
- if(img){$('#rm').onclick=()=>{if(confirm('¿Quitar la imagen del modelo ER?')){localStorage.removeItem(K);er()}};return}
+ if(img){$('#rm').onclick=()=>{if(confirm('¿Quitar la imagen?')){localStorage.removeItem(K);erImg(K,L)}};return}
  $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const s=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
-  try{localStorage.setItem(K,c.toDataURL('image/webp',.92));er()}catch{toast('La imagen es demasiado grande para guardarla')}};i.src=URL.createObjectURL(f)}}
-go('dash');
+  try{localStorage.setItem(K,c.toDataURL('image/webp',.92));erImg(K,L)}catch{toast('La imagen es demasiado grande para guardarla')}};i.src=URL.createObjectURL(f)}}
+go('dash');api('/api/yo').then(y=>{window.YO=y;$('#yo').innerHTML=`${esc(y.usuario)} · ${y.super?'superusuario':'usuario normal'}<a href="/logout">Salir</a>`}).catch(()=>{});
+
+
+// ---------- MODELOS (ER, relacional, físico)
+let MOD='er',FIS,FSEL='admin.sql';
+const FDESC={'admin.sql':'Crea los 5 usuarios, los 2 tablespaces y las 2 bases de datos.','schema.sql':'Tablas, claves, restricciones, índices y los triggers base de bd_expedientes.','bd_expedientes.sql':'Schemas, bitácora, triggers nuevos, procedimientos con cursor y permisos de bd_expedientes.','bd_planillas.sql':'Schemas, tablas de planilla, trigger, procedimiento con cursor y permisos de bd_planillas.'};
+async function er(){$('#main').innerHTML=`<h2>Modelos de la base de datos</h2><p class="lead">Cuatro vistas del mismo diseño: el diagrama entidad-relación (idea), el modelo relacional (tablas y claves) y el modelo físico (código SQL que lo crea).</p>
+<div class="tabs">${[['er','Entidad-relación'],['rel','Modelo relacional (R)'],['dr','Diagrama relacional (imagen)'],['fis','Modelo físico (SQL)']].map(t=>`<button data-m="${t[0]}" class="${t[0]===MOD?'on':''}">${t[1]}</button>`).join('')}</div><div id="mb"></div>`;
+ $('.tabs').onclick=e=>{if(e.target.dataset.m){MOD=e.target.dataset.m;er()}};
+ if(MOD==='er'){$('#mb').innerHTML='';erImg();$('#mb').insertAdjacentHTML('afterbegin','<div class="cn"><b>Modelo entidad-relación.</b> Dibuja las entidades (expediente, persona, funcionario...) y cómo se conectan. Es el primer paso del diseño, antes de crear tablas.</div>');return}
+ if(MOD==='dr'){$('#mb').innerHTML='';erImg('rel_img','relacional');$('#mb').insertAdjacentHTML('afterbegin','<div class="cn"><b>Diagrama relacional.</b> Sube aquí la imagen de tu diagrama relacional (tablas con sus claves y flechas). Se guarda en este navegador, igual que la del modelo ER.</div>');return}
+ if(MOD==='rel'){const fk=[];
+  const L=Object.keys(TN).map(t=>`<div><b>${t}</b> ( ${META[t].map(c=>{if(c.fk)fk.push(`${t}.${c.name} → ${c.fk.table}.${c.fk.col}`);return c.pk?`<u>${esc(c.name)}</u>`:c.fk?`<i>${esc(c.name)}</i>`:esc(c.name)}).join(', ')} )</div>`).join('');
+  $('#mb').innerHTML=`<div class="cn"><b>Modelo relacional.</b> Traduce el diagrama a tablas. Cada entidad es una relación; la clave primaria identifica cada fila y la clave foránea la enlaza con otra tabla.</div>
+  <div class="card"><h3>Relaciones (tablas)</h3><div class="rel">${L}</div><p class="note">Notación: <u>subrayado</u> = clave primaria (PK); <i style="font-style:normal;color:var(--acc)">color</i> = clave foránea (FK); el resto son atributos.</p></div>
+  <div class="card"><h3>Claves foráneas (flechas del modelo)</h3><div class="rel">${fk.map(esc).join('<br>')}</div><p class="note">Cada línea se lee: "la columna de la izquierda debe existir en la tabla de la derecha". Así se evita guardar datos huérfanos.</p></div>`;return}
+ $('#mb').innerHTML='<p class="mut">Cargando...</p>';FIS||=await api('/api/modelo-fisico');
+ $('#mb').innerHTML=`<div class="cn"><b>Modelo físico.</b> Es el código SQL real que construye la base en PostgreSQL: tipos de datos, claves, índices, triggers, procedimientos y usuarios. Las claves de usuario se ocultan aquí.</div>
+ <div class="tabs">${Object.keys(FIS).map(f=>`<button data-f="${f}" class="${f===FSEL?'on':''}">${f}</button>`).join('')}</div>
+ <div class="card"><div class="bar2"><span class="mut" style="flex:1">${esc(FDESC[FSEL])}</span><button class="btn g s" id="cp">Copiar</button><button class="btn g s" id="dl">Descargar</button></div><pre class="code sql">${esc(FIS[FSEL])}</pre><p class="note">Orden de ejecución: admin.sql (lo ejecuta postgres), que carga luego schema.sql, bd_expedientes.sql y bd_planillas.sql.</p></div>`;
+ $('#mb .tabs').onclick=e=>{if(e.target.dataset.f){FSEL=e.target.dataset.f;er()}};
+ $('#cp').onclick=()=>navigator.clipboard.writeText(FIS[FSEL]).then(()=>toast('Copiado'));
+ $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([FIS[FSEL]],{type:'text/plain'}));a.download=FSEL;a.click()}}
+
+
+// ---------- DEPENDENCIAS, NORMALIZACION, USUARIOS
+const sup=x=>window.YO?.super?x:'<p class="note">Solo un superusuario puede usar esta función.</p>';
+const sel=(id,o)=>`<select id="${id}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`;
+function dfView(){return '<div class="cn"><b>Dependencia funcional (DF).</b> "X → Y" se lee "X determina Y": si conoces X, solo puede haber un valor de Y. Ejemplo: conociendo el id_expediente se conoce su título.</div>'+Object.keys(TN).map(t=>{const m=META[t],pk=m.filter(c=>c.pk).map(c=>c.name),rs=m.filter(c=>!c.pk).map(c=>c.name),o=m.map(c=>`<option>${c.name}</option>`).join('');
+ return `<div class="card" data-t="${t}"><h3><code>${t}</code></h3><div class="rel"><div><b>${pk.join(', ')}</b> → ${rs.join(', ')||'(sin otros campos)'}</div>${m.filter(c=>c.unique&&!c.pk).map(c=>`<div>${c.name} → ${pk.join(', ')} <span class="mut">(clave única)</span></div>`).join('')}${m.filter(c=>c.fk).map(c=>`<div class="mut">${c.name} referencia a ${c.fk.table}(${c.fk.col})</div>`).join('')}</div>
+ <div class="bar2" style="margin:12px 0 0"><select class="d1">${o}</select><span>→</span><select class="d2">${o}</select><button class="btn g s dfv">Verificar con los datos</button><span class="mut dfo"></span></div></div>`}).join('')}
+const parse=c=>{const pk=c[0]==='*';if(pk)c=c.slice(1);const[n,f]=c.split('>');return{c:n,pk,fk:f}};
+const NT=(n,cols,rows)=>({n,cols,rows});
+let NF=[],HOJA=[];
+const uniq=(a,k)=>{const m=new Map();a.forEach(x=>{const v=k(x);if(!m.has(v))m.set(v,x)});return[...m.values()]};
+const NO=v=>v??'—';
+function mkNF(R){
+ const FB={k:'FNBC',t:'Forma normal de Boyce-Codd',r:'Cumple 3FN y todo determinante (lo que está a la izquierda de una DF) es una clave candidata.',p:'Se revisaron los determinantes de las 12 tablas reales del proyecto: todos son clave primaria o clave única, así que no hay violaciones. En persona, id_persona y numero_documento se determinan entre sí y ambos son claves candidatas.',s:'No hace falta separar nada más: este es el modelo final que está en la base de datos (abajo, con las 12 tablas reales).',df:['Todo determinante es PK o UQ → cumple FNBC (según las dependencias identificadas en este análisis).'],T:null};
+ if(!R.length)return[FB];
+ const ex=uniq(R,r=>r.codigo),pe=uniq(R,r=>r.id_persona),fu=uniq(R.filter(r=>r.id_funcionario),r=>r.id_funcionario),cods=ex.map(e=>e.codigo).join(', ');
+ return[
+ {k:'0FN',t:'Datos sin normalizar',r:`Punto de partida: una hoja plana armada con una consulta sobre tus tablas reales (expedientes ${cods}).`,p:'La columna "personas" guarda varios valores dentro de una misma celda (grupo repetido). No se puede buscar ni validar bien.',s:'Pasar a 1FN: dejar un solo valor por celda.',df:['codigo → titulo, tipo_caso, estado, funcionario, cargo_funcionario, personas'],
+  T:[NT('hoja',['*codigo','titulo','tipo_caso','estado','funcionario','cargo_funcionario','personas'],ex.map(e=>[e.codigo,e.titulo,e.tipo_caso,e.estado,NO(e.funcionario),NO(e.cargo),R.filter(r=>r.codigo===e.codigo).map(r=>`${r.numero_documento} ${r.persona} (${r.rol})`).join('; ')]))]},
+ {k:'1FN',t:'Primera forma normal',r:'Cada celda tiene un solo valor (atómico), no hay grupos repetidos y la tabla tiene clave primaria.',p:'Ahora titulo, tipo, estado y funcionario se repiten en cada fila de persona: dependen solo de codigo (parte de la clave). Y persona depende solo de numero_documento.',s:'Pasar a 2FN: separar lo que depende de una parte de la clave.',df:['codigo, numero_documento → persona, rol, titulo, tipo_caso, estado, funcionario, cargo_funcionario','codigo → titulo, tipo_caso, estado, funcionario, cargo_funcionario (parcial)','numero_documento → persona (parcial)'],
+  T:[NT('hoja',['*codigo','*numero_documento','persona','rol','titulo','tipo_caso','estado','funcionario','cargo_funcionario'],R.map(r=>[r.codigo,r.numero_documento,r.persona,r.rol,r.titulo,r.tipo_caso,r.estado,NO(r.funcionario),NO(r.cargo)]))]},
+ {k:'2FN',o:['expediente','expediente_persona','persona'],t:'Segunda forma normal',r:'Cumple 1FN y cada campo que no es clave depende de la clave completa, no de una parte.',p:'En expediente, cargo_funcionario depende de funcionario y no de codigo (dependencia transitiva). Además los textos de tipo y estado se repiten.',s:'Pasar a 3FN: sacar funcionario, tipo de caso, estado y rol a sus propias tablas.',df:['codigo → titulo, tipo_caso, estado, funcionario, cargo_funcionario','numero_documento → persona','codigo, numero_documento → rol','funcionario → cargo_funcionario (transitiva)'],
+  T:[NT('expediente',['*codigo','titulo','tipo_caso','estado','funcionario','cargo_funcionario'],ex.map(e=>[e.codigo,e.titulo,e.tipo_caso,e.estado,NO(e.funcionario),NO(e.cargo)])),NT('persona',['*numero_documento','persona'],pe.map(r=>[r.numero_documento,r.persona])),NT('expediente_persona',['*codigo>expediente','*numero_documento>persona','rol'],R.map(r=>[r.codigo,r.numero_documento,r.rol]))]},
+ {k:'3FN',o:['tipo_caso','expediente','funcionario','estado','expediente_persona','asignacion','persona','rol_persona'],t:'Tercera forma normal',r:'Cumple 2FN y ningún campo no clave depende de otro campo no clave (sin dependencias transitivas).',p:'Ya no hay textos repetidos: cada dato vive en un solo lugar y las tablas coinciden con las de tu base (con ids reales). El funcionario se relaciona por asignacion porque un expediente puede tener varios funcionarios y viceversa.',s:'Pasar a FNBC: verificar los determinantes. (En la base real, persona separa nombres y apellidos y asignacion tiene además id_asignacion y fechas.)',df:['id_expediente → codigo, titulo, id_tipo_caso, id_estado','id_funcionario → nombre, cargo','id_tipo_caso → nombre','id_estado → nombre, es_final','id_persona → numero_documento, nombre','id_rol → nombre','id_expediente, id_funcionario → es_responsable'],
+  T:[NT('expediente',['*id_expediente','codigo','titulo','id_tipo_caso>tipo_caso','id_estado>estado'],ex.map(e=>[e.id_expediente,e.codigo,e.titulo,e.id_tipo_caso,e.id_estado])),NT('funcionario',['*id_funcionario','nombre','cargo'],fu.map(f=>[f.id_funcionario,f.funcionario,f.cargo])),NT('asignacion',['*id_expediente>expediente','*id_funcionario>funcionario','es_responsable'],ex.filter(e=>e.id_funcionario).map(e=>[e.id_expediente,e.id_funcionario,'Sí'])),NT('tipo_caso',['*id_tipo_caso','nombre'],uniq(R,r=>r.id_tipo_caso).map(r=>[r.id_tipo_caso,r.tipo_caso])),NT('estado',['*id_estado','nombre','es_final'],uniq(R,r=>r.id_estado).map(r=>[r.id_estado,r.estado,r.es_final?'Sí':'No'])),NT('persona',['*id_persona','numero_documento','nombre'],pe.map(r=>[r.id_persona,r.numero_documento,r.persona])),NT('rol_persona',['*id_rol','nombre'],uniq(R,r=>r.id_rol).map(r=>[r.id_rol,r.rol])),NT('expediente_persona',['*id_expediente>expediente','*id_persona>persona','*id_rol>rol_persona'],R.map(r=>[r.id_expediente,r.id_persona,r.id_rol]))]},
+ FB]}
+let NS=0;
+const relTxt=P=>P.map(t=>`<div><b>${esc(t.n)}</b> ( ${t.cols.map(c=>c.pk?`<u>${esc(c.c)}</u>`:c.fk?`<i>${esc(c.c)}</i>`:esc(c.c)).join(', ')} )</div>`).join('');
+function svgER(P,nc){const W=210,G=38,H=n=>30+n*17,pos={},rh=[];
+ P.forEach((t,i)=>{const r=Math.floor(i/nc);rh[r]=Math.max(rh[r]||0,H(t.cols.length))});
+ const top=[0];rh.forEach((x,r)=>top[r+1]=top[r]+x+G);
+ P.forEach((t,i)=>pos[t.n]={x:(i%nc)*(W+G)+4,y:top[Math.floor(i/nc)]+4,h:H(t.cols.length)});
+ const w=nc*(W+G)-G+8,hh=top[rh.length]-G+8,edge=(a,dx,dy)=>Math.min((W/2)/Math.abs(dx||1e-9),(a.h/2)/Math.abs(dy||1e-9));
+ let ln='',bx='';
+ P.forEach(t=>t.cols.forEach(c=>{const a=pos[t.n],b=pos[c.fk];if(!b||a===b)return;const ax=a.x+W/2,ay=a.y+a.h/2,bx2=b.x+W/2,by=b.y+b.h/2,dx=bx2-ax,dy=by-ay,s=edge(a,dx,dy),e=edge(b,dx,dy);
+  ln+=`<line x1="${ax+dx*s}" y1="${ay+dy*s}" x2="${bx2-dx*e}" y2="${by-dy*e}" marker-end="url(#ar)"/>`}));
+ P.forEach(t=>{const a=pos[t.n];bx+=`<rect x="${a.x}" y="${a.y}" width="${W}" height="${a.h}" rx="8"/><text class="t" x="${a.x+10}" y="${a.y+18}">${esc(t.n)}</text><line class="sp" x1="${a.x}" y1="${a.y+25}" x2="${a.x+W}" y2="${a.y+25}"/>`+t.cols.map((c,i)=>`<text class="${c.pk?'pk':c.fk?'fk':''}" x="${a.x+10}" y="${a.y+41+i*17}">${esc(c.c)}${c.pk&&c.fk?' (PK,FK)':c.pk?' (PK)':c.fk?' (FK)':''}</text>`).join('')});
+ return `<div class="wrap"><svg class="dg" viewBox="0 0 ${w} ${hh}" style="width:100%;max-width:${w}px"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--acc)"/></marker></defs>${ln}${bx}</svg></div>`}
+function norView(){const n=NF[NS],real=!n.T,
+ P=(n.T||Object.keys(TN).map(t=>NT(t,META[t].map(c=>(c.pk?'*':'')+c.name+(c.fk?'>'+c.fk.table:'')),null))).map(t=>({n:t.n,cols:t.cols.map(parse),rows:t.rows}));
+ if(n.o)P.sort((a,b)=>n.o.indexOf(a.n)-n.o.indexOf(b.n));let det=[];if(real)Object.keys(TN).forEach(t=>{const m=META[t];det.push([t,m.filter(c=>c.pk).map(c=>c.name).join(', '),'Clave primaria','Sí']);m.filter(c=>c.unique&&!c.pk).forEach(c=>det.push([t,c.name,'Clave única','Sí']))});
+ const tb=real?`<div class="card"><h3>Revisión de determinantes</h3>${tabla([{l:'Tabla',k:0},{l:'Determinante',k:1},{l:'Tipo',k:2},{l:'¿Clave candidata?',k:3}],det.map(r=>({0:r[0],1:r[1],2:r[2],3:r[3]})))}</div>`
+ :`<div>${P.map(t=>`<div class="card"><h3>${esc(t.n)}</h3><div class="wrap"><table><tr>${t.cols.map(c=>`<th>${c.pk?`<u>${esc(c.c)}</u>`:esc(c.c)}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div></div>`).join('')}</div>`;
+ return `<div class="tabs st">${NF.map((x,i)=>`<button data-n="${i}" class="${i===NS?'on':''}">${x.k}</button>`).join('')}</div><div class="cn"><b>${n.k}: ${n.t}.</b> ${esc(n.r)}</div>
+ <div class="grid"><div class="card"><h3>Qué se encontró</h3><p class="mut">${esc(n.p)}</p></div><div class="card"><h3>Cómo se resolvió</h3><p class="mut">${esc(n.s)}</p></div></div>
+ <div class="card"><h3>Dependencias funcionales</h3><div class="rel">${n.df.map(esc).join('<br>')}</div></div>${tb}
+ <div class="card"><h3>Modelo relacional (R)</h3><div class="rel">${relTxt(P)}</div><p class="note">Subrayado = clave primaria; color = clave foránea.</p></div>
+ <div class="card"><h3>Diagrama entidad-relación</h3>${svgER(P,real?4:Math.min(3,P.length))}<p class="note">Cada caja es una entidad (tabla) con sus atributos; las flechas son las claves foráneas (relaciones).</p></div>`}
+function ugView(){const d=AINFO,y=window.YO||{},us=d.roles.map(r=>r.rolname),sn=v=>v?'Sí':'No';
+ return `<div class="cn"><b>¿Están aplicados los usuarios a la base de datos?</b> Sí. Cada usuario es un rol real de PostgreSQL. La tabla lo comprueba consultando la base, y esta aplicación inicia sesión con ese usuario: lo que ve y puede hacer lo decide PostgreSQL, no la pantalla.</div>
+ <div class="card"><h3>Sesión actual</h3><p>Entró como <b>${esc(y.usuario)}</b> (${y.super?'superusuario':'usuario normal'}).</p></div>
+ <div class="card"><h3>Usuarios y lo que pueden hacer en ${esc(d.dbs[0]?.datname||'la base')}</h3>${tabla([{l:'Usuario',k:'rolname'},{l:'Superusuario',k:'rolsuper',f:sn},{l:'Inicia sesión',k:'rolcanlogin',f:sn},{l:'Conecta',k:'conecta',f:sn},{l:'Lee expedientes',k:'lee',f:sn},{l:'Escribe expedientes',k:'escribe',f:sn}],d.roles)}</div>`+
+ sup(`<div class="grid"><div class="card"><h3>Crear usuario</h3><label>Nombre</label><input id="un" placeholder="r_lopez"><label>Clave (mínimo 6)</label><input id="uc" type="password"><label class="ck"><input id="us" type="checkbox" style="width:auto"> Superusuario</label><br><button class="btn" data-ug="crear">Crear</button></div>
+ <div class="card"><h3>Cambiar clave</h3>${sel('ku',us)}<label>Nueva clave</label><input id="kc" type="password"><br><button class="btn" data-ug="clave">Cambiar</button></div>
+ <div class="card"><h3>Bloquear o habilitar acceso</h3>${sel('au',us)}<p class="mut">Bloquear impide iniciar sesión sin borrar al usuario.</p><button class="btn g" data-ug="bloq">Bloquear</button> <button class="btn" data-ug="hab">Habilitar</button></div>
+ <div class="card"><h3>Permisos sobre un schema</h3>${sel('pu',us)}<label>Schema</label>${sel('ps',['gestion','catalogo','auditoria'])}<label>Privilegio</label>${sel('pp',['SELECT','INSERT','UPDATE','DELETE'])}<label>Acción</label>${sel('pa',['GRANT','REVOKE'])}<br><button class="btn" data-ug="perm">Aplicar</button></div></div>`)}
+const post=(u,b)=>api('/api/admin/'+u,{method:'POST',body:JSON.stringify(b)});
+async function ok(f){try{const r=await f();toast(r?.msg||'Hecho');AINFO=await api('/api/admin/info');drawAdm()}catch(e){toast(e.message)}}
+function wireX(){const q=s=>document.querySelectorAll(s),v=i=>$('#'+i).value;
+ q('.st button').forEach(b=>b.onclick=()=>{NS=+b.dataset.n;drawAdm()});
+ q('.dfv').forEach(b=>b.onclick=async()=>{const c=b.closest('.card'),o=c.querySelector('.dfo');try{o.textContent=(await post('dependencia',{tabla:c.dataset.t,det:c.querySelector('.d1').value,dep:c.querySelector('.d2').value})).msg}catch(e){o.textContent=e.message}});
+ q('[data-ug]').forEach(b=>b.onclick=()=>{const k=b.dataset.ug,A={crear:['usuario',()=>({nombre:v('un'),clave:v('uc'),super:$('#us').checked})],clave:['clave',()=>({nombre:v('ku'),clave:v('kc')})],bloq:['login',()=>({nombre:v('au'),activo:false})],hab:['login',()=>({nombre:v('au'),activo:true})],perm:['permiso',()=>({usuario:v('pu'),schema:v('ps'),privilegio:v('pp'),accion:v('pa')})]}[k];ok(()=>post(A[0],A[1]()))});
+ if($('#fnb'))$('#fnb').onclick=async()=>{try{$('#fno').textContent='Resultado: '+(await post('funcion',{f:v('fnn'),arg:v('fna')})).resultado}catch(e){$('#fno').textContent=e.message}};
+ if($('#sb'))$('#sb').onclick=()=>ok(()=>post('schema',{nombre:v('sn')}));
+ if($('#tOn'))[['tOn',1],['tOff',0]].forEach(([i,a])=>$('#'+i).onclick=()=>{const[t,g]=v('tg').split('|');ok(()=>post('trigger',{tabla:t,trigger:g,activo:!!a}))});
+ if($('#bReg'))$('#bReg').onclick=()=>ok(()=>post('expediente',{codigo:v('rc'),titulo:v('rt'),tipo:v('rk')}))}
+
+// ---------- ADMINISTRACIÓN BD
+const CONC=[['SGBD','Sistema gestor de bases de datos: el programa (PostgreSQL) que guarda los datos y controla quién entra y qué puede hacer.'],['Rol / usuario','En PostgreSQL un usuario es un rol con permiso de login. Cada persona o aplicación entra con el suyo.'],['Superusuario','Rol que se salta todos los permisos. Sirve para administrar, pero es riesgoso usarlo en una aplicación.'],['Base de datos','Contenedor independiente de objetos. Aquí hay dos: bd_expedientes y bd_planillas, cada una con su dueño.'],['Tablespace','Carpeta del disco donde PostgreSQL guarda físicamente los archivos de una base de datos.'],['Schema','Carpeta lógica dentro de una base que agrupa tablas y funciones (gestion, catalogo, auditoria, rrhh, pagos).'],['Trigger','Disparador: función que se ejecuta sola cuando ocurre un INSERT, UPDATE o DELETE en una tabla.'],['Procedimiento almacenado','Bloque de código guardado en la base y ejecutado con CALL. Reúne varios pasos en una sola orden.'],['Cursor','Puntero que recorre el resultado de una consulta fila por fila, para tratar cada registro dentro de un procedimiento.'],['Dependencia funcional','X → Y: si conoces X, solo hay un valor posible de Y. Es la base para normalizar.'],['Normalización','Ordenar las tablas en pasos (1FN, 2FN, 3FN, FNBC) para no repetir datos ni tener contradicciones.'],['Función','Código guardado en la base que calcula y devuelve un valor (SELECT fn_dias_abierto(1)).'],['Modelo relacional','Traducción del diagrama ER a tablas con claves primarias (PK) y foráneas (FK). Se ve en Modelos.'],['Modelo físico','El código SQL real que crea la base: tipos de dato, índices, triggers y usuarios. Se ve en Modelos.'],['GRANT','Orden que da a un usuario permisos concretos (SELECT, INSERT, EXECUTE...) sobre un objeto.']];
+const SEC={
+usr:{t:'Usuarios y bases de datos',c:'Se crean 5 roles: 2 superusuarios y 3 normales. Cada base tiene un dueño distinto, y la aplicación abre una conexión a cada una.',code:`CREATE ROLE j_perez  LOGIN SUPERUSER   PASSWORD '...';
+CREATE ROLE m_olguin LOGIN NOSUPERUSER PASSWORD '...';
+
+CREATE DATABASE bd_expedientes OWNER j_perez
+  TABLESPACE ts_expedientes;
+CREATE DATABASE bd_planillas OWNER m_olguin
+  TABLESPACE ts_planillas;`,e:'SUPERUSER salta todos los controles; NOSUPERUSER solo tiene lo que se le concede. OWNER fija quién manda sobre la base y TABLESPACE decide en qué carpeta del disco vive.'},
+ts:{t:'Tablespaces y schemas',c:'El tablespace es el lugar físico; el schema es la organización lógica. Cada base usa su propio tablespace y varios schemas.',code:`CREATE TABLESPACE ts_expedientes
+  OWNER j_perez LOCATION 'C:/pg_ts/expedientes';
+
+CREATE SCHEMA gestion;
+ALTER TABLE expediente SET SCHEMA gestion;
+ALTER DATABASE bd_expedientes
+  SET search_path = gestion, catalogo, public;`,e:'LOCATION apunta a una carpeta vacía del servidor. SET SCHEMA mueve una tabla a su schema, y search_path permite escribir "expediente" en vez de "gestion.expediente".'},
+trg:{t:'Triggers',c:'Reglas automáticas: la base reacciona sola a los cambios, sin que la aplicación lo pida.',code:`CREATE FUNCTION gestion.fijar_fecha_cierre()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+  IF (SELECT es_final FROM catalogo.estado
+      WHERE id_estado = NEW.id_estado) THEN
+    NEW.fecha_cierre := COALESCE(NEW.fecha_cierre, CURRENT_DATE);
+  ELSE NEW.fecha_cierre := NULL;
+  END IF;
+  RETURN NEW;
+END $$;
+
+CREATE TRIGGER trg_fecha_cierre
+BEFORE UPDATE OF id_estado ON expediente
+FOR EACH ROW EXECUTE FUNCTION gestion.fijar_fecha_cierre();`,e:'BEFORE UPDATE corre antes de guardar el cambio. NEW es la fila nueva: si el estado es final, se rellena la fecha de cierre; si no, se borra. Otro trigger (AFTER) anota en auditoria.bitacora quién hizo cada cambio.'},
+pro:{t:'Procedimientos almacenados y cursores',c:'Un procedimiento agrupa pasos y se llama con CALL. El cursor recorre las filas una a una.',code:`CREATE PROCEDURE gestion.sp_observar_antiguos(p_dias INTEGER)
+LANGUAGE plpgsql AS $$
+DECLARE
+  cur CURSOR FOR SELECT id_expediente, codigo ... ;
+  r RECORD;
+BEGIN
+  OPEN cur;
+  LOOP
+    FETCH cur INTO r;
+    EXIT WHEN NOT FOUND;
+    INSERT INTO gestion.historial_estado ... ;
+  END LOOP;
+  CLOSE cur;
+END $$;
+
+CALL gestion.sp_observar_antiguos(30);`,e:'DECLARE define la consulta del cursor; OPEN la ejecuta; FETCH trae una fila; EXIT WHEN NOT FOUND corta cuando no quedan filas. En cada vuelta se marca un expediente como Observado.'},
+per:{t:'Permisos por usuario',c:'Cada usuario recibe solo lo necesario sobre cada objeto (principio de mínimo privilegio).',code:`GRANT USAGE ON SCHEMA gestion, catalogo
+  TO c_mamani, l_quispe;
+GRANT SELECT, INSERT, UPDATE
+  ON ALL TABLES IN SCHEMA gestion TO c_mamani;
+GRANT SELECT
+  ON ALL TABLES IN SCHEMA gestion TO l_quispe;
+GRANT EXECUTE ON ALL PROCEDURES
+  IN SCHEMA gestion TO c_mamani;`,e:'c_mamani opera expedientes y ejecuta procedimientos; l_quispe solo consulta. USAGE deja entrar al schema y cada permiso se concede por separado.'}};
+
+const GUIA={
+con:['Esta pestaña es un glosario. No hay nada que modificar aquí.','Lea las tarjetas en orden: van de lo general (SGBD) a lo específico (GRANT).','Si en otra pestaña aparece una palabra que no entiende, vuelva aquí.','Cuando termine, abra "Dónde se aplica" para ver cada concepto dentro de este proyecto.'],
+usr:['Mire la primera tabla: los usuarios con "Sí" en Superusuario pueden hacer todo; los demás solo lo que se les concede.','Mire la segunda tabla: cada base de datos tiene un dueño y una carpeta de disco (tablespace).','Esta pestaña es solo de consulta: no cambia nada en la base.','La aplicación pide usuario y clave de PostgreSQL y abre una conexión a cada base (bd_expedientes y bd_planillas) con ese mismo usuario.'],
+ts:['Lea la tabla: cada fila es un schema, es decir, una "carpeta" lógica dentro de su base.','Compare las columnas Base y Schema: bd_expedientes tiene catalogo, gestion y auditoria; bd_planillas tiene rrhh y pagos.','La columna Tablas indica cuántas tablas guarda cada schema (auditoria y pagos pueden tener pocas).','Los tablespaces de cada base se ven en la pestaña "Usuarios y bases".'],
+trg:['Vaya a "Gestión de datos" y cambie el estado de un expediente a uno final (por ejemplo Cerrado).','Vuelva aquí y revise la bitácora: aparecerá una fila nueva con su usuario y la operación.','Abra de nuevo el expediente: la fecha de cierre se llenó sola, sin que usted la escribiera.','Eso es un trigger: la base reaccionó automáticamente al cambio.'],
+pro:['Primero cree un expediente en "Gestión de datos" (queda Abierto).','Escriba 0 días y pulse "Ejecutar sp_observar_antiguos": el cursor recorre los expedientes abiertos y los marca como Observados; abajo verá la lista.','En planillas, elija un periodo (AAAA-MM) y pulse "Ejecutar sp_generar_planilla": se crea una línea por empleado activo.','Si repite el mismo periodo no se duplica nada. El descuento y el líquido los calcula un trigger.'],
+per:['Lea la tabla: cada fila dice qué puede hacer un usuario sobre un objeto.','c_mamani puede consultar, insertar y actualizar en gestion; l_quispe solo consultar.','Ningún usuario no administrador recibe DELETE: no puede borrar.','Esta pestaña es solo de consulta.'],
+apl:['Cada fila de la tabla es uno de los conceptos de la materia.','La columna "Dónde se aplica" dice qué objeto o archivo del proyecto lo usa.','La columna "Cómo verlo" dice a qué pestaña ir para comprobarlo.']};
+const APL=[['Normalización','Los datos repetidos viven en tablas aparte: catálogos (tipo_caso, estado, rol_persona, tipo_documento), persona, funcionario, y tablas puente como expediente_persona y asignacion. El cambio de estado se guarda en historial_estado en lugar de repetir columnas. En planillas, empleado y planilla están separados.','Modelo ER y Diccionario de datos (menú izquierdo).'],
+['Procedimientos almacenados','gestion.sp_registrar_expediente, gestion.sp_observar_antiguos y pagos.sp_generar_planilla.','Procedimientos y cursores (botones de ejecución).'],
+['Triggers','Validar funcionario en asignación, actualizar estado del expediente, auditar expediente, fijar fecha de cierre y calcular el líquido en pagos.planilla.','Triggers (lista y bitácora).'],
+['Cursores','sp_observar_antiguos recorre los expedientes abiertos antiguos; sp_generar_planilla recorre los empleados activos.','Procedimientos y cursores.'],
+['Tablespaces','ts_expedientes guarda bd_expedientes y ts_planillas guarda bd_planillas, cada uno en su carpeta de disco.','Usuarios y bases (columna Tablespace).'],
+['Schemas','bd_expedientes: catalogo, gestion y auditoria. bd_planillas: rrhh y pagos.','Tablespaces y schemas.'],
+['Instancia de conexión','app.py abre una conexión a cada base (URL = bd_expedientes, URL_PLANILLAS = bd_planillas) con el usuario que inició sesión. j_perez es superusuario y m_olguin no.','Usuarios y bases; la planilla dentro de Procedimientos y cursores.'],
+['Funciones (con valor de retorno)','gestion.fn_dias_abierto, gestion.fn_carga_funcionario y pagos.fn_liquido.','Funciones (con botón Probar) y la lista en Procedimientos y cursores.'],['Dependencias y normalización','Administración BD > Dependencias funcionales y Normalización (de 0FN a FNBC, con tablas de ejemplo, modelo R y diagrama).','Esas dos pestañas.'],['Modelo relacional (R)','Pestaña Modelos > Modelo relacional: cada tabla con sus claves PK y FK, generada desde la base real.','Modelos > Modelo relacional (R).'],['Modelo físico (SQL)','Los scripts admin.sql, schema.sql, bd_expedientes.sql y bd_planillas.sql.','Modelos > Modelo físico (SQL).'],['Gestión de usuarios','admin.sql crea 5 roles (2 superusuarios y 3 normales); bd_expedientes.sql y bd_planillas.sql conceden permisos con GRANT y REVOKE.','Usuarios y bases y Permisos.']];
+GUIA.df=['Cada tarjeta es una tabla. La primera línea es la regla principal: la clave determina los demás campos.','Las líneas grises indican a qué tabla apunta cada clave foránea.','Para comprobarlo con los datos reales, elija dos campos y pulse "Verificar".','Ejemplo: id_expediente → titulo se cumple porque cada expediente tiene un solo título.'];
+GUIA.nor=['Use los botones 0FN, 1FN, 2FN, 3FN y FNBC para avanzar paso a paso.','En cada paso lea la regla, lo que se encontró y cómo se resolvió.','Mire las tablas: son datos reales de su base y se ve cómo se reparten.','Compare el modelo relacional y el diagrama de cada forma; el último es el que usa la base.'];
+GUIA.ug=['Arriba verá con qué usuario entró y la lista de usuarios reales de PostgreSQL.','Las columnas Conecta, Lee y Escribe se consultan en la base: demuestran que los permisos están aplicados.','Si es superusuario puede crear usuarios, cambiar claves, bloquear accesos y dar o quitar permisos.','Pruebe: cree un usuario, déle SELECT en gestion y entre con él en una ventana de incógnito: solo podrá consultar.'];
+GUIA.fn=['Una función recibe un dato y devuelve un resultado (a diferencia de un procedimiento, que ejecuta acciones).','Abajo verá la lista real de funciones y procedimientos guardados en la base.','Elija una función, escriba su argumento (un id o un monto) y pulse "Probar".','Ejemplo: fn_dias_abierto con el id 1 devuelve cuántos días lleva abierto ese expediente.'];
+SEC.fn={t:'Funciones',c:'Una función es código guardado en la base que calcula y devuelve un valor. Se usa dentro de una consulta, como SELECT fn_dias_abierto(1).',code:`CREATE FUNCTION gestion.fn_dias_abierto(p_id INTEGER)
+RETURNS INTEGER LANGUAGE sql AS $$
+  SELECT (COALESCE(fecha_cierre, CURRENT_DATE)
+          - fecha_apertura)::INTEGER
+  FROM gestion.expediente
+  WHERE id_expediente = p_id
+$$;
+
+SELECT gestion.fn_dias_abierto(1);`,e:'RETURNS INTEGER indica que devuelve un número entero. La resta de fechas da los días, y si el expediente ya se cerró usa su fecha de cierre. Otras funciones: fn_carga_funcionario (expedientes activos de un funcionario) y fn_liquido (sueldo líquido).'};
+const rutinas=d=>'<h3 style="margin-top:18px">Procedimientos y funciones guardados en la base</h3>'+tabla([{l:'Base',k:'base'},{l:'Nombre',k:'nombre'},{l:'Tipo',k:'tipo'},{l:'Argumentos',k:'argumentos'},{l:'Devuelve',k:'retorna'}],d.rutinas);
+const guia=k=>`<div class="gd"><h3>¿Qué hago en esta pestaña?</h3><ol>${GUIA[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+let ADM='con',AINFO;
+async function adm(){window.YO||=await api('/api/yo');HOJA=await api('/api/admin/hoja').catch(()=>[]);NF=mkNF(HOJA);NS=0;AINFO=await api('/api/admin/info');drawAdm()}
+function drawAdm(){const tabs=[['con','Conceptos'],['usr','Usuarios y bases'],['ug','Gestión de usuarios'],['ts','Tablespaces y schemas'],['trg','Triggers'],['pro','Procedimientos y cursores'],['fn','Funciones'],['per','Permisos'],['df','Dependencias funcionales'],['nor','Normalización'],['apl','Dónde se aplica']];
+let b='';if(ADM==='apl')b=guia('apl')+tabla([{l:'Concepto',k:0},{l:'Dónde se aplica',k:1},{l:'Cómo verlo',k:2}],APL.map(r=>({0:r[0],1:r[1],2:r[2]})));
+else if(ADM==='df')b=guia('df')+dfView();else if(ADM==='nor')b=guia('nor')+norView();else if(ADM==='ug')b=guia('ug')+ugView();
+else if(ADM==='con')b=guia('con')+`<div class="grid">${CONC.map(c=>`<div class="card"><h3>${esc(c[0])}</h3><span class="mut">${esc(c[1])}</span></div>`).join('')}</div>`;
+else{const s=SEC[ADM];b=guia(ADM)+`<div class="cn"><b>${esc(s.t)}.</b> ${esc(s.c)}</div><div class="card"><h3>Código</h3><pre class="code">${esc(s.code)}</pre><p class="ex"><b>Qué hace:</b> ${esc(s.e)}</p></div><div class="card"><h3>En vivo desde la base</h3>${live()}</div>`}
+$('#main').innerHTML=`<h2>Administración de la base de datos</h2><p class="lead">Explica y muestra en vivo cómo está armada la base: usuarios, tablespaces, schemas, triggers, procedimientos, cursores y permisos.</p><div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]===ADM?'on':''}">${t[1]}</button>`).join('')}</div>${b}`;
+document.querySelector('.tabs').onclick=e=>{if(e.target.dataset.t){ADM=e.target.dataset.t;drawAdm()}};wireAdm();wireX()}
+function live(){const d=AINFO;
+if(ADM==='usr')return tabla([{l:'Usuario',k:'rolname'},{l:'Superusuario',k:'rolsuper',f:v=>v?'Sí':'No'}],d.roles)+'<br>'+tabla([{l:'Base',k:'datname'},{l:'Dueño',k:'dueno'},{l:'Tablespace',k:'spcname'}],d.dbs);
+if(ADM==='ts')return tabla([{l:'Base',k:'base'},{l:'Schema',k:'schema'},{l:'Dueño',k:'dueno'},{l:'Tablas',k:'tablas'}],d.schemas)+sup('<div class="bar2" style="margin-top:14px"><input id="sn" placeholder="nuevo_schema" style="width:200px"><button class="btn g s" id="sb">Crear schema</button></div>');
+if(ADM==='trg')return tabla([{l:'Base',k:'base'},{l:'Tabla',k:'tabla'},{l:'Trigger',k:'trigger'},{l:'Función',k:'funcion'},{l:'Activo',k:'activo',f:v=>v?'Sí':'No'}],d.triggers)+sup(`<div class="bar2" style="margin-top:14px">${sel('tg',d.triggers.filter(t=>t.principal).map(t=>t.tabla+'|'+t.trigger))}<button class="btn g s" id="tOff">Desactivar</button><button class="btn s" id="tOn">Activar</button></div>`)+'<h3 style="margin-top:14px">Bitácora de auditoría (últimos 15)</h3><div id="bit" class="mut">Cargando...</div>';
+if(ADM==='pro')return `<div class="bar2"><span>Registrar con sp_registrar_expediente</span><input id="rc" placeholder="Código" style="width:120px"><input id="rt" placeholder="Título" style="width:190px"><select id="rk" style="width:auto"><option value="1">Administrativo</option><option value="2">Disciplinario</option><option value="3">Reclamo</option><option value="4">Investigacion</option><option value="5">Incidencia</option></select><button class="btn" id="bReg">Registrar</button></div><div class="bar2"><span>Observar expedientes abiertos con más de</span><input id="dias" type="number" min="0" value="30" style="width:80px"><span>días</span><button class="btn" id="bObs">Ejecutar sp_observar_antiguos</button></div><div id="obsOut" class="mut"></div><div class="bar2" style="margin-top:14px"><span>Periodo</span><input id="per" value="${new Date().toISOString().slice(0,7)}" style="width:110px"><button class="btn" id="bPla">Ejecutar sp_generar_planilla</button></div><div id="plaOut" class="mut">Cargando planilla...</div>`+rutinas(d);
+if(ADM==='fn')return rutinas(d)+`<div class="bar2" style="margin-top:14px">${sel('fnn',['fn_dias_abierto','fn_carga_funcionario','fn_liquido'])}<input id="fna" placeholder="argumento" style="width:160px"><button class="btn" id="fnb">Probar</button><span id="fno" class="mut"></span></div><p class="note">fn_dias_abierto y fn_carga_funcionario reciben un id; fn_liquido recibe un monto.</p>`;
+if(ADM==='per')return tabla([{l:'Base',k:'base'},{l:'Usuario',k:'usuario'},{l:'Objeto',k:'objeto'},{l:'Permisos',k:'permisos'}],d.grants);return ''}
+async function wireAdm(){const q=$('#bit');
+if(q){const r=await api('/api/admin/bitacora');q.outerHTML=tabla([{l:'#',k:'id'},{l:'Usuario',k:'usuario'},{l:'Operación',k:'operacion'},{l:'Expediente',k:'id_expediente'},{l:'Fecha',k:'fecha'}],r)}
+if($('#bObs')){$('#bObs').onclick=async()=>{try{const r=await api('/api/admin/observar',{method:'POST',body:JSON.stringify({dias:+$('#dias').value})});$('#obsOut').innerHTML=r.avisos.length?r.avisos.map(esc).join('<br>'):'Ningún expediente cumple la condición.'}catch(e){toast(e.message)}};
+const pl=async()=>{const r=await api('/api/planillas');$('#plaOut').innerHTML=tabla([{l:'Periodo',k:'periodo'},{l:'Empleado',k:'nombre'},{l:'Bruto',k:'bruto'},{l:'Descuento',k:'descuento'},{l:'Líquido',k:'liquido'}],r)};
+$('#bPla').onclick=async()=>{try{await api('/api/admin/planilla',{method:'POST',body:JSON.stringify({periodo:$('#per').value})});await pl();toast('Planilla generada')}catch(e){toast(e.message)}};pl().catch(e=>$('#plaOut').textContent=e.message)}}
 </script></body></html>
