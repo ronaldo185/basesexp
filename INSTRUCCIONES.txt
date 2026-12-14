@@ -1,0 +1,20 @@
+anadir los datos de prueba:
+
+Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue
+$env:Path += ";C:\Program Files\PostgreSQL\18\bin"
+psql -U j_perez -d gestion_expedientes -f datos_prueba.sql
+
+EJECUTAR POR PRIMERA VEZ
+
+>> python -m venv venv                                                                   
+>> .\venv\Scripts\Activate.ps1
+>> pip install -r requirements.txt
+>> $env:DATABASE_URL="postgresql://postgres:123456@localhost:5432/gestion_expedientes"
+>> python app.py
+
+
+activar el dashboard (OPCIONAL)
+
+.\venv\Scripts\Activate.ps1
+$env:DATABASE_URL="postgresql://j_perez:Cambiar123@localhost:5432/gestion_expedientes"
+python app.
